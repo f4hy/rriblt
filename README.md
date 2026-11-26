@@ -82,6 +82,14 @@ only_a, only_b = (a - b).decode()   # ValueError if the difference is too big
 to a `Decoder` as the start of a stream, and the encoder can continue from
 there if more cells are needed.
 
+## Demo: syncing directory trees
+
+[`demos/setsync`](./demos/setsync) uses rriblt to find which files differ
+between two trees, locally or over ssh, and pipes the list into rsync. For
+1M files and 10 changes, it exchanges 1.5 kB, where rsync sends a 16.9 MB
+file list. There is also a SQLite example that finds the rows that differ
+between two copies of a table.
+
 ## Benchmarks
 
 16-byte symbols (32-byte cells). Each party loads its set from a flat
